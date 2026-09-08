@@ -1,0 +1,5 @@
+- Case: Simple Addition
+  Expression: "1+2"
+  ExpectedMin: 3
+  ExpectedMax: 3
+# ...
