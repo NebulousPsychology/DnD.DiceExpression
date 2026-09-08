@@ -30,7 +30,7 @@
     <MSBuild
       Projects="$(MSBuildProjectFullPath)"
       Targets="Pack"
-      Properties="NoBuild=true;IncludeBuildOutput=false;NuspecFile=$(MSBuildProjectDirectory)/DnD.DiceExpression.nuspec;NuspecBasePath=$(MSBuildProjectDirectory);PackageOutputPath=$(PublishDir)" />
+      Properties="NoBuild=true;IncludeBuildOutput=false;NuspecFile=$(MSBuildProjectDirectory)/DiceExpression.nuspec;NuspecBasePath=$(MSBuildProjectDirectory);PackageOutputPath=$(PublishDir)" />
   </Target>
 
 </Project>
