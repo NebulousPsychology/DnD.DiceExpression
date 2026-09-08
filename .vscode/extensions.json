@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "bierner.github-markdown-preview",
+    "editorconfig.editorconfig",
+    "ms-dotnettools.csharp",
+    "aaron-bond.better-comments"
+  ]
+}
