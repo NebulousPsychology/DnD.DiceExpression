@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>NebulousPsychology.DnD.DiceExpression</id>
+    <version>$version$</version>
+    <authors>$authors$</authors>
+    <owners>$authors$</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <license type="expression">GPL-3.0-only</license>
+    <description>Parse and evaluate expressions in D&amp;D-style dice notation.</description>
+    <releaseNotes>See repository history for release notes.</releaseNotes>
+    <tags>dice dnd rpg ttrpg parser</tags>
+    <dependencies>
+      <group targetFramework="net10.0">
+        <dependency id="Microsoft.Extensions.Logging" version="[10.0.9]" />
+        <dependency id="YamlDotNet" version="[18.1.0]" />
+      </group>
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="bin\Release\net10.0\publish\DnD.DiceExpression.dll" target="lib\net10.0" />
+    <file src="bin\Release\net10.0\publish\DnD.DiceExpression.pdb" target="lib\net10.0" />
+    <file src="bin\Release\net10.0\publish\DnD.DiceExpression.xml" target="lib\net10.0" />
+  </files>
+</package>

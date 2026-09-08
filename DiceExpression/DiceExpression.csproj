@@ -4,6 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <AssemblyName>DnD.DiceExpression</AssemblyName>
     <RootNamespace>NebulousPsychology.DnD.DiceExpression</RootNamespace>
     <PackageId>NebulousPsychology.DnD.DiceExpression</PackageId>
     <IsPackable>true</IsPackable>

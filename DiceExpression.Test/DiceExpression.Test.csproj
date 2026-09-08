@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
     <RootNamespace>NebulousPsychology.DnD.DiceExpression.Test</RootNamespace>
+    <AssemblyName>DnD.DiceExpression.Test</AssemblyName>
   </PropertyGroup>
 
   <ItemGroup>
