@@ -8,6 +8,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <license type="expression">GPL-3.0-only</license>
     <description>Parse and evaluate expressions in D&amp;D-style dice notation.</description>
+    <readme>README.md</readme>
     <releaseNotes>See repository history for release notes.</releaseNotes>
     <tags>dice dnd rpg ttrpg parser</tags>
     <dependencies>
@@ -18,6 +19,7 @@
     </dependencies>
   </metadata>
   <files>
+    <file src="..\README.md" target="README.md" />
     <file src="bin\Release\net10.0\publish\DnD.DiceExpression.dll" target="lib\net10.0" />
     <file src="bin\Release\net10.0\publish\DnD.DiceExpression.pdb" target="lib\net10.0" />
     <file src="bin\Release\net10.0\publish\DnD.DiceExpression.xml" target="lib\net10.0" />
