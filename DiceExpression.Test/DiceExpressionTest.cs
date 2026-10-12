@@ -51,6 +51,8 @@ public class DiceExpressionTest : HostedTestBase<DiceExpressionTest>
         { "Test Case 1b: Unary Dice", "d6", 1, 6 },
         { "Test Case 2: Dice with Modifier", "3d4 + 2", 5, 14 },
         { "Test Case 2b: Unary Dice with Modifier", "d8 + 2", 3, 10 },
+        { "Negative Dice Outcome", "-3d6", -3, -18 },
+        { "Negative Unary Dice Outcome", "-d6", -1, -6 },
         { "Test Case 3: Multiple Dice and Modifiers", "1d8 + 2d6 - 1", 2, 19 },
         { "Test Case 4: Parentheses and Precedence", "(1d4 + 1) * 2", 4, 10 },
         { "Test Case 5: Complex Expression", "2d6 * (1d4 + 1) - 6", -2, 54 }, // min can be negative due to subtraction
