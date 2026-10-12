@@ -14,7 +14,7 @@
     <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <NuspecProperties>version=$(Version);authors=$(Authors)</NuspecProperties>
+    <NuspecProperties>version=$(Version);authors=$(Authors);publishDir=$(PackagePublishDir);targetFramework=$(TargetFramework)</NuspecProperties>
   </PropertyGroup>
 
   <ItemGroup>
@@ -30,7 +30,7 @@
     <MSBuild
       Projects="$(MSBuildProjectFullPath)"
       Targets="Pack"
-      Properties="NoBuild=true;IncludeBuildOutput=false;NuspecFile=$(MSBuildProjectDirectory)/DiceExpression.nuspec;NuspecBasePath=$(MSBuildProjectDirectory);PackageOutputPath=$(PublishDir)" />
+      Properties="NoBuild=true;IncludeBuildOutput=false;NuspecFile=$(MSBuildProjectDirectory)/DiceExpression.nuspec;NuspecBasePath=$(MSBuildProjectDirectory);PackageOutputPath=$(PublishDir);PackagePublishDir=$(PublishDir)" />
   </Target>
 
 </Project>
