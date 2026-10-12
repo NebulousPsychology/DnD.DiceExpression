@@ -175,9 +175,10 @@ public class DiceExpressionScanner(TextReader input, ILogger<DiceExpressionScann
     private Token? ScanInteger()
     {
         var start = _cursor.Mark();
+        if (_analyzer.EndOfInput || !_analyzer.IsDigit()) return null;
+
         try
         {
-
             int value = 0;
             while (!_analyzer.EndOfInput && _analyzer.IsDigit())
             {

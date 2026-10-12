@@ -26,6 +26,16 @@ public class DiceExpressionTest : HostedTestBase<DiceExpressionTest>
         minMock.Invoke(Arg.Any<int>(), Arg.Any<int>()).Returns(call => call.ArgAt<int>(0) - 0); // return min for min mock
         maxMock.Invoke(Arg.Any<int>(), Arg.Any<int>()).Returns(call => call.ArgAt<int>(1) - 1); // return max for max mock
     }
+
+    [Fact]
+    public async Task InvalidCharacter_ThrowsInsteadOfHanging()
+    {
+        var evaluation = Task.Run(() => new DiceExpression("2a", LoggerFactory).Evaluate());
+
+        await Assert.ThrowsAsync<Parsing.DiceExpressionScanner.UnexpectedCharacterException>(
+            async () => await evaluation.WaitAsync(TimeSpan.FromSeconds(5)));
+    }
+
     // Grammar problem statement (initial write-up):
     // Expressions that combine implicit multiplication, dice roll operator, and parentheses can be ambiguous.
     // Example: `3 (4+5) d (6+7) 8` has multiple plausible parses depending on whether whitespace
