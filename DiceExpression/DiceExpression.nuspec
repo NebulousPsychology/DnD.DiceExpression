@@ -7,6 +7,7 @@
     <owners>$authors$</owners>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <license type="expression">GPL-3.0-only</license>
+    <projectUrl>https://github.com/NebulousPsychology/DnD.DiceExpression</projectUrl>
     <description>Parse and evaluate expressions in D&amp;D-style dice notation.</description>
     <readme>README.md</readme>
     <releaseNotes>Initial release of D&amp;D dice expression parsing and evaluation.</releaseNotes>
