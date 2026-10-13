@@ -1,0 +1,72 @@
+name: Release checks
+
+on:
+  push:
+    branches:
+      - "main"
+      # - "**"
+    tags:
+      - "v*"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-pack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Run Release tests
+        run: dotnet test DnD.DiceExpression.slnx --configuration Release
+
+      - name: Publish and pack
+        run: dotnet publish DiceExpression/DiceExpression.csproj --configuration Release --framework net10.0 -p:PublishDir="${{ github.workspace }}/artifacts/publish/"
+
+      - name: Validate package contents and metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          packages=(artifacts/publish/*.nupkg)
+          if [[ ${#packages[@]} -ne 1 ]]; then
+            echo "Expected one NuGet package, found ${#packages[@]}" >&2
+            exit 1
+          fi
+
+          package="${packages[0]}"
+          entries="$(unzip -Z1 "$package")"
+          for entry in README.md lib/net10.0/DnD.DiceExpression.dll lib/net10.0/DnD.DiceExpression.xml; do
+            if ! grep -Fxq "$entry" <<< "$entries"; then
+              echo "Package is missing $entry" >&2
+              exit 1
+            fi
+          done
+
+          nuspec="$(unzip -p "$package" '*.nuspec')"
+          for metadata in \
+            '<readme>README.md</readme>' \
+            '<license type="expression">GPL-3.0-only</license>' \
+            '<group targetFramework="net10.0">' \
+            '<dependency id="Microsoft.Extensions.Logging" version="[10.0.9, 11.0.0)" />' \
+            '<dependency id="YamlDotNet" version="[18.1.0, 19.0.0)" />'; do
+            if ! grep -Fq "$metadata" <<< "$nuspec"; then
+              echo "Package nuspec is missing expected metadata: $metadata" >&2
+              exit 1
+            fi
+          done
+
+      - name: Upload validated package
+        uses: actions/upload-artifact@v4
+        with:
+          name: NuGet-package
+          path: artifacts/publish/*.nupkg
+          if-no-files-found: error

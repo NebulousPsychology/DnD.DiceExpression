@@ -2,7 +2,8 @@
 # https://github.com/gitattributes/gitattributes/blob/master/Common.gitattributes
 
 # Auto detect text files and perform LF normalization
-* text=auto eol=LF  # see .editorconfig `end_of_line`
+*         text=auto eol=LF
+# see .editorconfig `end_of_line`
 
 #
 # The above will handle all files NOT found below

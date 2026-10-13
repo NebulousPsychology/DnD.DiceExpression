@@ -1,0 +1,9 @@
+
+<?xml-model href="https://raw.githubusercontent.com/microsoft/vs-solutionpersistence/refs/heads/main/src/Microsoft.VisualStudio.SolutionPersistence/Serializer/Xml/Slnx.xsd"
+  type="application/xml"
+  schematypens="http://www.w3.org/2001/XMLSchema"?>
+
+<Solution>
+  <Project Path="DiceExpression.Test/DiceExpression.Test.csproj" />
+  <Project Path="DiceExpression/DiceExpression.csproj" />
+</Solution>

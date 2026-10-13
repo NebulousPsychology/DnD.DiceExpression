@@ -1,0 +1,36 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>DnD.DiceExpression</AssemblyName>
+    <RootNamespace>NebulousPsychology.DnD.DiceExpression</RootNamespace>
+    <PackageId>NebulousPsychology.DnD.DiceExpression</PackageId>
+    <IsPackable>true</IsPackable>
+    <Version>0.1.0</Version>
+    <Authors>NebulousPsychology</Authors>
+    <Description>Parse and evaluate expressions in D&amp;D-style dice notation.</Description>
+    <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NuspecProperties>version=$(Version);authors=$(Authors);publishDir=$(PackagePublishDir);targetFramework=$(TargetFramework)</NuspecProperties>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.9" />
+    <PackageReference Include="YamlDotNet" Version="18.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="\" Link="README.md" />
+  </ItemGroup>
+
+  <Target Name="PackAfterPublish" AfterTargets="Publish">
+    <MSBuild
+      Projects="$(MSBuildProjectFullPath)"
+      Targets="Pack"
+      Properties="NoBuild=true;IncludeBuildOutput=false;NuspecFile=$(MSBuildProjectDirectory)/DiceExpression.nuspec;NuspecBasePath=$(MSBuildProjectDirectory);PackageOutputPath=$(PublishDir);PackagePublishDir=$(PublishDir)" />
+  </Target>
+
+</Project>

@@ -1,0 +1,13 @@
+{
+  "editor.rulers": [
+    // 60,
+    {
+      "column": 90,
+      "color": "wheat"
+    },
+    {
+      "column": 120,
+      "color": "red"
+    },
+  ],
+}
