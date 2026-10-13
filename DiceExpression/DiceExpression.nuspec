@@ -7,19 +7,22 @@
     <owners>$authors$</owners>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <license type="expression">GPL-3.0-only</license>
+    <projectUrl>https://github.com/NebulousPsychology/DnD.DiceExpression</projectUrl>
     <description>Parse and evaluate expressions in D&amp;D-style dice notation.</description>
-    <releaseNotes>See repository history for release notes.</releaseNotes>
+    <readme>README.md</readme>
+    <releaseNotes>Initial release of D&amp;D dice expression parsing and evaluation.</releaseNotes>
     <tags>dice dnd rpg ttrpg parser</tags>
     <dependencies>
-      <group targetFramework="net10.0">
-        <dependency id="Microsoft.Extensions.Logging" version="[10.0.9]" />
-        <dependency id="YamlDotNet" version="[18.1.0]" />
+      <group targetFramework="$targetFramework$">
+        <dependency id="Microsoft.Extensions.Logging" version="[10.0.9, 11.0.0)" />
+        <dependency id="YamlDotNet" version="[18.1.0, 19.0.0)" />
       </group>
     </dependencies>
   </metadata>
   <files>
-    <file src="bin\Release\net10.0\publish\DnD.DiceExpression.dll" target="lib\net10.0" />
-    <file src="bin\Release\net10.0\publish\DnD.DiceExpression.pdb" target="lib\net10.0" />
-    <file src="bin\Release\net10.0\publish\DnD.DiceExpression.xml" target="lib\net10.0" />
+    <file src="..\README.md" target="README.md" />
+    <file src="$publishDir$DnD.DiceExpression.dll" target="lib\$targetFramework$" />
+    <file src="$publishDir$DnD.DiceExpression.pdb" target="lib\$targetFramework$" />
+    <file src="$publishDir$DnD.DiceExpression.xml" target="lib\$targetFramework$" />
   </files>
 </package>

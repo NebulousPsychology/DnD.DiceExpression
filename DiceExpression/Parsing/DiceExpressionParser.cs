@@ -240,7 +240,7 @@ public class DiceExpressionParser(
         if (TryMatch(out SubtractToken? subtractToken))
         {
             _events.Enqueue(new RpgNumberEvent(0, subtractToken.Start, subtractToken.End));
-            ParseUnary();
+            ParseNegatedDiceTerm();
             _events.Enqueue(new RpgSubtractEvent(subtractToken.Start, subtractToken.End));
             return;
         }
@@ -256,6 +256,34 @@ public class DiceExpressionParser(
 
         // If no unary operator is found, parse the primary expression (number, parenthesis, etc.)
         ParsePrimary();
+    }
+
+    /// <summary>
+    /// Parses the complete term following unary minus, including any dice operators, so negation applies to the roll result.
+    /// A leading roll operator is treated as an implicit count of one (for example, <c>-d6</c> means <c>-(1d6)</c>).
+    /// </summary>
+    private void ParseNegatedDiceTerm()
+    {
+        if (Peek() is AddToken or SubtractToken)
+        {
+            ParseUnary();
+        }
+        else if (TryMatch(out RollToken? rollToken))
+        {
+            _events.Enqueue(new RpgNumberEvent(1, rollToken.Start, rollToken.End));
+            ParseUnary();
+            _events.Enqueue(new RpgDiceEvent(rollToken.Start, rollToken.End));
+        }
+        else
+        {
+            ParsePrimary();
+        }
+
+        while (TryMatch(out RollToken? suffixRollToken))
+        {
+            ParseUnary();
+            _events.Enqueue(new RpgDiceEvent(suffixRollToken.Start, suffixRollToken.End));
+        }
     }
 
     /// <summary>

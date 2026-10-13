@@ -26,6 +26,16 @@ public class DiceExpressionTest : HostedTestBase<DiceExpressionTest>
         minMock.Invoke(Arg.Any<int>(), Arg.Any<int>()).Returns(call => call.ArgAt<int>(0) - 0); // return min for min mock
         maxMock.Invoke(Arg.Any<int>(), Arg.Any<int>()).Returns(call => call.ArgAt<int>(1) - 1); // return max for max mock
     }
+
+    [Fact]
+    public async Task InvalidCharacter_ThrowsInsteadOfHanging()
+    {
+        var evaluation = Task.Run(() => new DiceExpression("2a", LoggerFactory).Evaluate());
+
+        await Assert.ThrowsAsync<Parsing.DiceExpressionScanner.UnexpectedCharacterException>(
+            async () => await evaluation.WaitAsync(TimeSpan.FromSeconds(5)));
+    }
+
     // Grammar problem statement (initial write-up):
     // Expressions that combine implicit multiplication, dice roll operator, and parentheses can be ambiguous.
     // Example: `3 (4+5) d (6+7) 8` has multiple plausible parses depending on whether whitespace
@@ -41,6 +51,8 @@ public class DiceExpressionTest : HostedTestBase<DiceExpressionTest>
         { "Test Case 1b: Unary Dice", "d6", 1, 6 },
         { "Test Case 2: Dice with Modifier", "3d4 + 2", 5, 14 },
         { "Test Case 2b: Unary Dice with Modifier", "d8 + 2", 3, 10 },
+        { "Negative Dice Outcome", "-3d6", -3, -18 },
+        { "Negative Unary Dice Outcome", "-d6", -1, -6 },
         { "Test Case 3: Multiple Dice and Modifiers", "1d8 + 2d6 - 1", 2, 19 },
         { "Test Case 4: Parentheses and Precedence", "(1d4 + 1) * 2", 4, 10 },
         { "Test Case 5: Complex Expression", "2d6 * (1d4 + 1) - 6", -2, 54 }, // min can be negative due to subtraction
