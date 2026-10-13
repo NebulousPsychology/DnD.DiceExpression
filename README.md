@@ -2,6 +2,25 @@
 
 Parse and evaluate expressions in d20-style [dice notation](https://wikipedia.org/wiki/Dice_notation)
 
+## Install
+
+```sh
+dotnet add package NebulousPsychology.DnD.DiceExpression
+```
+
+## Evaluate an Expression
+
+```csharp
+using Microsoft.Extensions.Logging;
+using NebulousPsychology.DnD.DiceExpression;
+
+using var loggerFactory = LoggerFactory.Create(_ => { });
+var expression = new DiceExpression("2d6 + 3", loggerFactory);
+var result = expression.Evaluate();
+```
+
+The package currently targets .NET 10 (`net10.0`).
+
 ## Supported Notations
 
 (Only checked items are supported)
@@ -20,5 +39,7 @@ Parse and evaluate expressions in d20-style [dice notation](https://wikipedia.or
 ## Future work
 
 - [ ] Implement additional notation features
-- [ ] Remove legacy dependency on YamlDotNet
+- [ ] Clarify dice precedence and whitespace binding rules
+- [ ] Review the YamlDotNet API dependency and license implications before changing or distributing the public API
+- [ ] Expand consumer documentation with examples and grammar details
 - [ ] [iterating-multiply operator](https://en.wikipedia.org/wiki/Dice_notation#Multipliers) `x`? it is unclear which operand is allowed to contain a d-operator
